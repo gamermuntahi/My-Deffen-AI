@@ -755,10 +755,10 @@ def create_app(config=None):
         response.headers["Pragma"] = "no-cache"
         return response
 
+    @app.route("/google0a3381f30ead4341.html")
+    def googleverify():
+        return render_template("google0a3381f30ead4341.html")
     return app
-@app.route("/google0a3381f30ead4341.html")
-def googleverify():
-    return render_template("google0a3381f30ead4341.html")
 
 
 app = create_app()
