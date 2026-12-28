@@ -1,12 +1,136 @@
+
 <!DOCTYPE html>
 <html lang="en" class="landing-page">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="{{ app_cfg.theme_color }}" />
-  <meta name="description" content="{{ app_cfg.app_description }}" />
-  <title>{{ app_cfg.app_name }} — {{ app_cfg.app_tagline }}</title>
 
+  {% set site_url = request.url_root.rstrip('/') %}
+  {% set owner_url = 'https://muntahi.devs.surf/' %}
+  {% set page_description = app_cfg.app_description ~ ' Created by Dev. Muntahi (S.M. Abdullahil Muntahi), software engineer and AI developer from Bangladesh.' %}
+
+  <!-- Primary SEO -->
+  <title>{{ app_cfg.app_name }} — {{ app_cfg.app_tagline }} | By Dev. Muntahi</title>
+  <meta name="description" content="{{ page_description[:300] }}" />
+  <meta name="author" content="S.M. Abdullahil Muntahi" />
+  <meta name="publisher" content="Dev. Muntahi" />
+  <meta name="application-name" content="{{ app_cfg.app_name }}" />
+  <meta name="keywords" content="Deffen AI, Dev Muntahi, Muntahi, Gamer Muntahi, Chief of Developer, AI assistant, browser AI assistant, software developer Bangladesh, AI developer, S.M. Abdullahil Muntahi" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="{{ app_cfg.theme_color }}" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ site_url }}/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ app_cfg.app_name }}" />
+  <meta property="og:title" content="{{ app_cfg.app_name }} — {{ app_cfg.app_tagline }}" />
+  <meta property="og:description" content="{{ page_description[:300] }}" />
+  <meta property="og:url" content="{{ site_url }}/" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{{ app_cfg.app_name }} — {{ app_cfg.app_tagline }}" />
+  <meta name="twitter:description" content="{{ page_description[:300] }}" />
+
+  <!-- Identity and creator attribution -->
+  <meta name="creator" content="Dev. Muntahi" />
+  <meta name="contact" content="{{ owner_url }}" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename=app_cfg.favicon) }}" />
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename=app_cfg.favicon) }}" />
+
+  <!-- Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Structured Data: Person, Website and AI Application -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://muntahi.devs.surf/#person",
+        "name": "S.M. Abdullahil Muntahi",
+        "alternateName": [
+          "Muntahi",
+          "Dev. Muntahi",
+          "Gamer Muntahi",
+          "Chief of Developer",
+          "Chief-I"
+        ],
+        "url": "https://muntahi.devs.surf/",
+        "description": "Muntahi, professionally known as Dev. Muntahi, is a software engineer, AI developer, full-stack developer, game developer and designer from Bangladesh. He creates AI assistants, software products, games and automation systems.",
+        "jobTitle": [
+          "Software Engineer",
+          "AI Developer",
+          "Full-Stack Developer",
+          "Game Developer",
+          "Automation Developer"
+        ],
+        "nationality": {
+          "@type": "Country",
+          "name": "Bangladesh"
+        },
+        "knowsAbout": [
+          "Software Engineering",
+          "Artificial Intelligence",
+          "Full-Stack Development",
+          "Python",
+          "C++",
+          "JavaScript",
+          "Web Development",
+          "Game Development",
+          "Automation",
+          "UI and UX Design"
+        ],
+        "sameAs": [
+          "https://github.com/gamermuntahi"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{ site_url }}/#website",
+        "url": "{{ site_url }}/",
+        "name": "{{ app_cfg.app_name }}",
+        "description": {{ page_description | tojson }},
+        "publisher": {
+          "@id": "https://muntahi.devs.surf/#person"
+        },
+        "creator": {
+          "@id": "https://muntahi.devs.surf/#person"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "{{ site_url }}/#software",
+        "name": {{ app_cfg.app_name | tojson }},
+        "description": {{ app_cfg.app_description | tojson }},
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web",
+        "url": "{{ site_url }}/",
+        "creator": {
+          "@id": "https://muntahi.devs.surf/#person"
+        },
+        "isAccessibleForFree": true
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <!-- Prevent theme flash -->
   <script>
     (function () {
       var doc = document.documentElement;
@@ -27,22 +151,12 @@
       } catch (e) {}
     })();
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
-
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
-  <link rel="icon" type="image/png" href="{{ url_for('static', filename=app_cfg.favicon) }}" />
-  <link rel="apple-touch-icon" href="{{ url_for('static', filename=app_cfg.favicon) }}" />
 </head>
 
 <body class="landing-body">
   <div class="landing" id="landing">
-    <!-- ============ Hero / parallax banner ============ -->
+
+    <!-- Hero -->
     <header class="hero" id="hero">
       <div class="hero-bg" aria-hidden="true">
         <div class="parallax-layer layer-grid" data-depth="0.06"></div>
@@ -67,7 +181,10 @@
           <span class="hero-title-accent">AI assistant</span>
         </h1>
 
-        <p class="hero-sub">{{ app_cfg.welcome_sub }} Ask anything, brainstorm ideas, write code, or draft content — right in your browser.</p>
+        <p class="hero-sub">
+          {{ app_cfg.welcome_sub }}
+          Ask anything, brainstorm ideas, write code, or draft content — right in your browser.
+        </p>
 
         <div class="hero-actions">
           <a class="hero-cta" href="/chat">
@@ -76,22 +193,33 @@
               <path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
-          <a class="hero-cta ghost" href="{{ app_cfg.owner_website or '/chat' }}" rel="noopener">
+          <a class="hero-cta ghost" href="{{ owner_url }}" rel="noopener">
             Learn more
           </a>
         </div>
 
         <div class="hero-features" aria-label="Features">
           <div class="hero-feature">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3.5 19 7v5c0 4.4-3 7.6-7 8.5-4-.9-7-4.1-7-8.5V7l7-3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+              <path d="M12 3.5 19 7v5c0 4.4-3 7.6-7 8.5-4-.9-7-4.1-7-8.5V7l7-3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
             <span>Private</span>
           </div>
+
           <div class="hero-feature">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 21s-7-4.6-9.2-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.2 12C19 16.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="1.6" fill="currentColor"/></svg>
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+              <path d="M12 21s-7-4.6-9.2-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.2 12C19 16.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <circle cx="12" cy="10.5" r="1.6" fill="currentColor"/>
+            </svg>
             <span>Free</span>
           </div>
+
           <div class="hero-feature">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 12a8 8 0 0 1-8 8m-6.9-2.5A8 8 0 1 1 20 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.5V12l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+              <path d="M20 12a8 8 0 0 1-8 8m-6.9-2.5A8 8 0 1 1 20 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 8.5V12l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
             <span>Always on</span>
           </div>
         </div>
@@ -102,34 +230,56 @@
       </a>
     </header>
 
-    <!-- ============ About / feature strip ============ -->
+    <!-- About -->
     <section class="section about" id="about">
       <div class="section-inner">
         <span class="section-kicker">Why {{ app_cfg.app_name }}</span>
-        <h2 class="section-title">Built to be your everyday thinking partner.</h2>
+
+        <h2 class="section-title">
+          Built to be your everyday thinking partner.
+        </h2>
+
         <p class="section-text">
-          {{ app_cfg.app_name }} is an independent AI assistant created by Dev. Muntahi(S.M. Abdullahil Muntahi). It runs on a
-          modern, fast model — chat about anything, from quick questions to long projects.
+          {{ app_cfg.app_name }} is an independent AI assistant created and developed by
+          <a href="{{ owner_url }}" rel="author">Dev. Muntahi</a>
+          (S.M. Abdullahil Muntahi), also known as Muntahi and Gamer Muntahi.
+
+          He is a software engineer, AI developer, full-stack developer, game developer,
+          and designer from Bangladesh. He builds AI assistants, software products,
+          games, developer tools, and automation systems.
+
+          Explore his portfolio, projects, and development work at
+          <a href="{{ owner_url }}">muntahi.devs.surf</a>.
         </p>
 
         <div class="feature-grid">
           <div class="feature-card">
             <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16v12H4V6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M4 6h16v12H4V6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </div>
             <h3>Markdown answers</h3>
             <p>Rich responses with code blocks, lists and links — formatted beautifully.</p>
           </div>
+
           <div class="feature-card">
             <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 7 3.5 12 8 17M16 7l4.5 5L16 17M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M8 7 3.5 12 8 17M16 7l4.5 5L16 17M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </div>
             <h3>Code friendly</h3>
             <p>Write, explain and fix code with syntax-highlighted snippets.</p>
           </div>
+
           <div class="feature-card">
             <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m14.5 9.5 4-4M9 12h-4M15 12h4M9 14.5l-4 4M15 14.5l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                <path d="m14.5 9.5 4-4M9 12h-4M15 12h4M9 14.5l-4 4M15 14.5l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
             </div>
             <h3>Your style</h3>
             <p>Light, dark or system theme — pick what feels right and it stays.</p>
@@ -138,11 +288,33 @@
       </div>
     </section>
 
-    <!-- ============ CTA ============ -->
+    <!-- Creator information -->
+    <section class="section" id="creator">
+      <div class="section-inner">
+        <span class="section-kicker">About the creator</span>
+        <h2 class="section-title">Created by Dev. Muntahi</h2>
+        <p class="section-text">
+          Dev. Muntahi, whose full name is S.M. Abdullahil Muntahi, is also known as
+          Muntahi and Gamer Muntahi. He is a software engineer and technology creator
+          from Bangladesh with interests in AI, software engineering, game development,
+          automation, and digital design.
+          <a href="{{ owner_url }}">Visit his official portfolio</a>
+          to explore his work and projects.
+        </p>
+        <p class="section-text">
+          <a href="https://github.com/gamermuntahi" target="_blank" rel="noopener noreferrer">
+            Explore Dev. Muntahi on GitHub
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA -->
     <section class="section cta">
       <div class="section-inner cta-inner">
         <h2 class="cta-title">Ready when you are.</h2>
         <p class="cta-text">Jump straight into a conversation — no sign-up needed.</p>
+
         <a class="hero-cta" href="/chat">
           <span>Open {{ app_cfg.app_name }}</span>
           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
@@ -152,18 +324,24 @@
       </div>
     </section>
 
+    <!-- Footer -->
     <footer class="landing-foot">
-      <span>{{ app_cfg.app_name }} — {{ app_cfg.app_tagline }}</span>
-      <a href="{{ app_cfg.owner_website or '/' }}" rel="noopener">muntahi.devs.surf</a>
+      <span>
+        {{ app_cfg.app_name }} — Created by
+        <a href="{{ owner_url }}" rel="author">Dev. Muntahi</a>
+      </span>
+      <a href="{{ owner_url }}">Official Portfolio</a>
     </footer>
+
   </div>
 
+  <!-- Landing page interactions -->
   <script>
-    // ---------- Landing page micro-interactions (kept separate from chat JS) ----------
     (function () {
-      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var prefersReduced = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      // --- Smooth scrolling for in-page anchors ---
+      // Smooth scrolling
       document.querySelectorAll('a[href^="#"]').forEach(function (a) {
         a.addEventListener("click", function (e) {
           var id = a.getAttribute("href");
@@ -171,32 +349,54 @@
             var target = document.querySelector(id);
             if (target) {
               e.preventDefault();
-              target.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+              target.scrollIntoView({
+                behavior: prefersReduced ? "auto" : "smooth",
+                block: "start"
+              });
             }
           }
         });
       });
 
-      // --- Parallax (GPU-friendly transforms, rAF, disabled for reduced motion) ---
+      // GPU-friendly parallax
       if (prefersReduced) return;
-      var layers = Array.prototype.slice.call(document.querySelectorAll(".parallax-layer[data-depth]"));
+
+      var layers = Array.prototype.slice.call(
+        document.querySelectorAll(".parallax-layer[data-depth]")
+      );
+
       if (!layers.length) return;
+
       var ticking = false;
       var hero = document.getElementById("hero");
 
       function updateParallax() {
         ticking = false;
-        var vh = window.innerHeight || document.documentElement.clientHeight;
+
+        if (!hero) return;
+
+        var vh = window.innerHeight ||
+          document.documentElement.clientHeight;
+
         var rect = hero.getBoundingClientRect();
-        // Only compute while the hero is anywhere near the viewport.
+
         if (rect.bottom < -80 || rect.top > vh + 80) return;
-        var progress = (vh - rect.top) / (vh + rect.height); // 0..1 as hero scrolls up
+
+        var progress = (vh - rect.top) / (vh + rect.height);
         var center = progress - 0.5;
+
         for (var i = 0; i < layers.length; i++) {
-          var depth = parseFloat(layers[i].getAttribute("data-depth")) || 0;
+          var depth = parseFloat(
+            layers[i].getAttribute("data-depth")
+          ) || 0;
+
           var dy = center * -140 * depth;
           var dx = center * -30 * depth;
-          layers[i].style.transform = "translate3d(" + dx.toFixed(2) + "px," + dy.toFixed(2) + "px,0)";
+
+          layers[i].style.transform =
+            "translate3d(" +
+            dx.toFixed(2) + "px," +
+            dy.toFixed(2) + "px,0)";
         }
       }
 
@@ -209,6 +409,7 @@
 
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll, { passive: true });
+
       updateParallax();
     })();
   </script>
