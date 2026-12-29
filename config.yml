@@ -73,7 +73,7 @@ ai:
   fallbacks: []
 
   # Model identifier (override with OPENROUTER_MODEL)
-  model: "liquid/lfm-2.5-2.6b:free"
+  model: "scaledown/toolcall:free"
 
   # Request timeout in milliseconds
   timeout_ms: 120000

@@ -1023,6 +1023,55 @@ function isNetworkError(err) {
   );
 }
 
+// Some OpenRouter models (e.g. scaledown/toolcall:free) never produce plain
+// message content — they are constrained to return a tool call. We give them a
+// single "reply" tool whose `message` argument carries the assistant's answer.
+const REPLY_TOOL = {
+  type: "function",
+  function: {
+    name: "reply",
+    description: "Send the assistant's reply text back to the user.",
+    parameters: {
+      type: "object",
+      properties: {
+        message: {
+          type: "string",
+          description: "The full reply to show to the user.",
+        },
+      },
+      required: ["message"],
+    },
+  },
+};
+
+// True when the configured model only responds through tool calls.
+function modelRequiresTools() {
+  return /toolcall/i.test(String(AI_CONFIG.model || ""));
+}
+
+// Pull the reply text out of a tool-call's JSON arguments.
+function contentFromToolCall(tc) {
+  if (!tc || typeof tc !== "object") return null;
+  const fn = tc.function || tc;
+  let args = fn.arguments;
+  if (typeof args === "string") {
+    try {
+      args = JSON.parse(args);
+    } catch {
+      return args.trim() || null;
+    }
+  }
+  if (args && typeof args === "object") {
+    for (const key of ["message", "reply", "content", "text", "response"]) {
+      if (typeof args[key] === "string" && args[key].trim()) return args[key];
+    }
+    for (const value of Object.values(args)) {
+      if (typeof value === "string" && value.trim()) return value;
+    }
+  }
+  return null;
+}
+
 // Read a single reply text out of an OpenRouter-compatible response.
 function extractContent(data) {
   if (!data || typeof data !== "object") return null;
@@ -1031,9 +1080,21 @@ function extractContent(data) {
     const choice = choices[0];
     if (choice && typeof choice === "object") {
       const message = choice.message;
-      if (message && typeof message.content === "string") return message.content;
+      if (message && typeof message.content === "string" && message.content.trim()) {
+        return message.content;
+      }
+      if (message && Array.isArray(message.tool_calls) && message.tool_calls.length) {
+        const fromTool = contentFromToolCall(message.tool_calls[0]);
+        if (fromTool != null) return fromTool;
+      }
       const delta = choice.delta;
-      if (delta && typeof delta.content === "string") return delta.content;
+      if (delta && typeof delta.content === "string" && delta.content.trim()) {
+        return delta.content;
+      }
+      if (delta && Array.isArray(delta.tool_calls) && delta.tool_calls.length) {
+        const fromTool = contentFromToolCall(delta.tool_calls[0]);
+        if (fromTool != null) return fromTool;
+      }
       if (typeof choice.text === "string") return choice.text;
     }
   }
@@ -1054,10 +1115,23 @@ async function fetchOnce(url, messages) {
         "HTTP-Referer": configReferer(),
         "X-Title": AI_CONFIG.title || "Deffen AI",
       },
-      body: JSON.stringify({
-        model: AI_CONFIG.model,
-        messages,
-      }),
+      body: JSON.stringify(
+        Object.assign(
+          {
+            model: AI_CONFIG.model,
+            messages,
+          },
+          modelRequiresTools()
+            ? {
+                tools: [REPLY_TOOL],
+                tool_choice: {
+                  type: "function",
+                  function: { name: REPLY_TOOL.function.name },
+                },
+              }
+            : {}
+        )
+      ),
       signal: AbortSignal.timeout(AI_CONFIG.timeout_ms || 120000),
     });
   } catch (err) {

@@ -5,6 +5,7 @@
 config.local.yml
 config.local.yaml
 .env
+.env.example
 .env.*
 !.env.example
 *.pem
